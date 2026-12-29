@@ -1,0 +1,257 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user profile containing PII such as email, phone, and delivery province.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Matches Firebase Auth UID." },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "phone": { "type": "string" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "sellerEnabled": { "type": "boolean" },
+        "sellerPlan": { "type": "string", "enum": ["GRATUITO", "PRO", "EMPRESA"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "province", "sellerEnabled", "sellerPlan", "createdAt", "updatedAt"]
+    },
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Public storefront profile without PII (email/phone excluded).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "storeName": { "type": "string" },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "bio": { "type": "string" },
+        "plan": { "type": "string", "enum": ["GRATUITO", "PRO", "EMPRESA"] },
+        "verified": { "type": "boolean" },
+        "ratingAvg": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "activeListings": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "storeName", "province", "plan", "verified", "ratingAvg", "ratingCount", "activeListings", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Marketplace product listing priced in Angolan Kwanzas (Kz).",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "compareAtPriceKz": { "type": "integer" },
+        "categoryId": { "type": "string" },
+        "condition": { "type": "string", "enum": ["NOVO", "USADO"] },
+        "province": { "type": "string" },
+        "municipality": { "type": "string" },
+        "stockQuantity": { "type": "integer" },
+        "imageUrls": { "type": "array" },
+        "status": { "type": "string", "enum": ["ATIVO", "PAUSADO", "ESGOTADO", "REMOVIDO"] },
+        "featured": { "type": "boolean" },
+        "promotionType": { "type": "string", "enum": ["NENHUM", "PREMIUM", "DESTAQUE", "OFERTA"] },
+        "salesCount": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "ratingAvg": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "priceKz", "categoryId", "condition", "province", "stockQuantity", "imageUrls", "status", "featured", "promotionType", "salesCount", "viewsCount", "ratingAvg", "createdAt", "updatedAt"]
+    },
+    "FavoriteItem": {
+      "title": "FavoriteItem",
+      "description": "Saved favorite product reference under a user.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "province": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "title", "priceKz", "province", "createdAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Item in a buyer's shopping cart.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "title": { "type": "string" },
+        "priceKz": { "type": "integer" },
+        "quantity": { "type": "integer" },
+        "stockAvailable": { "type": "integer" },
+        "thumbnail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "sellerId", "sellerName", "title", "priceKz", "quantity", "stockAvailable", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Real marketplace order with pending server-side payment verification structure.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "items": { "type": "array" },
+        "subtotalKz": { "type": "integer" },
+        "commissionRatePct": { "type": "number" },
+        "commissionKz": { "type": "integer" },
+        "totalKz": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["MULTICAIXA_EXPRESS", "REFERENCIA_MULTICAIXA", "TRANSFERENCIA_BANCARIA", "PAGAMENTO_NA_ENTREGA"] },
+        "paymentStatus": { "type": "string", "enum": ["PENDENTE_SERVIDOR", "AGUARDANDO_COMPROVATIVO", "CONFIRMADO_SERVIDOR", "REJEITADO"] },
+        "paymentReference": { "type": "string" },
+        "deliveryProvince": { "type": "string" },
+        "deliveryAddress": { "type": "string" },
+        "deliveryPhone": { "type": "string" },
+        "orderStatus": { "type": "string", "enum": ["AGUARDANDO_PAGAMENTO", "CONFIRMADO", "ENVIADO", "ENTREGUE", "CANCELADO"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "sellerId", "sellerName", "participantIds", "items", "subtotalKz", "commissionRatePct", "commissionKz", "totalKz", "paymentMethod", "paymentStatus", "paymentReference", "deliveryProvince", "deliveryAddress", "deliveryPhone", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Buyer rating and comment for a seller and product.",
+      "type": "object",
+      "properties": {
+        "reviewerId": { "type": "string" },
+        "reviewerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "productId": { "type": "string" },
+        "orderId": { "type": "string" },
+        "rating": { "type": "integer" },
+        "comment": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reviewerId", "reviewerName", "sellerId", "productId", "orderId", "rating", "comment", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private buyer-seller conversation tied to a product.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string" },
+        "buyerName": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "sellerName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "productId": { "type": "string" },
+        "productTitle": { "type": "string" },
+        "productPriceKz": { "type": "integer" },
+        "lastMessage": { "type": "string" },
+        "lastSenderId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "buyerName", "sellerId", "sellerName", "participantIds", "productId", "productTitle", "productPriceKz", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a private conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "participantIds", "text", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report filed by a user against a product or seller.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["PRODUTO", "VENDEDOR"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["ABERTA", "EM_ANALISE", "RESOLVIDA", "DESCARTADA"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "targetTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "MonetizationConfig": {
+      "title": "MonetizationConfig",
+      "description": "Admin-managed commission rates, ad fees, and seller plans.",
+      "type": "object",
+      "properties": {
+        "commissionRatePct": { "type": "number" },
+        "premiumAdFeeKz": { "type": "integer" },
+        "featuredHomeFeeKz": { "type": "integer" },
+        "proSellerMonthlyFeeKz": { "type": "integer" },
+        "businessBannerFeeKz": { "type": "integer" },
+        "updatedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["commissionRatePct", "premiumAdFeeKz", "featuredHomeFeeKz", "proSellerMonthlyFeeKz", "businessBannerFeeKz", "updatedBy", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace product category.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "iconKey", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "In-app notification for a user.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "type": { "type": "string", "enum": ["MENSAGEM", "ENCOMENDA", "SISTEMA"] },
+        "referenceId": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "type", "read", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "Private user profiles (PII isolated)" },
+    "/users/{userId}/favorites/{productId}": { "schema": "FavoriteItem", "description": "User favorite products" },
+    "/users/{userId}/cart/{productId}": { "schema": "CartItem", "description": "User shopping cart items" },
+    "/users/{userId}/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications" },
+    "/sellers/{sellerId}": { "schema": "SellerProfile", "description": "Public seller storefronts" },
+    "/products/{productId}": { "schema": "Product", "description": "Marketplace product listings" },
+    "/orders/{orderId}": { "schema": "Order", "description": "Marketplace orders and payment envelopes" },
+    "/reviews/{reviewId}": { "schema": "Review", "description": "Seller and product reviews" },
+    "/conversations/{conversationId}": { "schema": "Conversation", "description": "Private buyer-seller chat threads" },
+    "/conversations/{conversationId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Messages inside private chat threads" },
+    "/reports/{reportId}": { "schema": "Report", "description": "User moderation reports" },
+    "/platform_config/{configId}": { "schema": "MonetizationConfig", "description": "Admin monetization configuration" },
+    "/categories/{categoryId}": { "schema": "Category", "description": "Marketplace categories" }
+  }
+}

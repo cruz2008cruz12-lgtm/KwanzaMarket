@@ -1,0 +1,6 @@
+{
+  "name": "KwanzaMarket",
+  "description": "Marketplace angolano profissional para comprar, vender, conversar com vendedores e gerir encomendas em kwanzas (Kz).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
